@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folashade Adebayo | Portfolio</title>
+<style>
+:root{--bg:#f3ede4;--wall:#e8dccb;--desk:#a9743f;--desk2:#8a5c2f;--ink:#2b2218;--card:#fffaf2;--accent:#3f62d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15110d;--wall:#2a221a;--desk:#6e4a29;--desk2:#523620;--ink:#f1e6d6;--card:#231c15;--accent:#8fa8f5}}
+:root[data-theme="dark"]{--bg:#15110d;--wall:#2a221a;--desk:#6e4a29;--desk2:#523620;--ink:#f1e6d6;--card:#231c15;--accent:#8fa8f5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+h1{font-size:clamp(22px,5vw,34px);margin:0;text-align:center}
+p.hint{margin:0;font:14px system-ui,sans-serif;opacity:.7;text-align:center}
+.stage{position:relative;width:min(100%,900px);aspect-ratio:16/10;background:var(--wall);border-radius:16px;overflow:hidden;border:2px solid var(--desk2)}
+.desk{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(var(--desk),var(--desk2))}
+.hs{position:absolute;border:0;background:none;padding:0;cursor:pointer;transition:transform .2s}
+.hs:hover,.hs:focus-visible{transform:translateY(-4px) scale(1.04);outline:none}
+.hs:focus-visible .shape{outline:3px solid var(--accent);outline-offset:3px}
+.tag{position:absolute;left:50%;top:-26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font:12px system-ui,sans-serif;padding:3px 8px;border-radius:99px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.hs:hover .tag,.hs:focus-visible .tag{opacity:1}
+.shape{display:block;width:100%;height:100%}
+/* laptop */
+#work{left:30%;bottom:30%;width:24%;height:26%}
+#work .shape{background:#34302b;border:5px solid #1d1b18;border-radius:8px 8px 2px 2px;position:relative}
+#work .shape::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-14px;height:10px;background:#bdb7ae;border-radius:0 0 8px 8px}
+#work .shape::before{content:"</>";position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);font:700 clamp(12px,3vw,24px) monospace}
+/* books */
+#writing{left:6%;bottom:30%;width:16%;height:30%}
+#writing .shape{background:linear-gradient(90deg,#b5452c 0 30%,#2f5d7c 30% 58%,#d6a53a 58% 100%);border-radius:3px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+/* phone */
+#contact{left:64%;bottom:30%;width:7%;height:15%}
+#contact .shape{background:#1d1b18;border-radius:8px;border:3px solid #55504a;transform:rotate(-8deg)}
+/* poster */
+#about{left:66%;top:10%;width:18%;height:30%}
+#about .shape{background:var(--card);border:3px solid var(--ink);display:grid;place-items:center;font-size:clamp(11px,2.4vw,18px);text-align:center;padding:4px}
+/* lamp */
+#lamp{left:84%;bottom:30%;width:8%;height:34%}
+#lamp .shape{background:linear-gradient(var(--accent) 0 35%,transparent 35%);clip-path:polygon(15% 0,85% 0,100% 35%,56% 35%,56% 100%,44% 100%,44% 35%,0 35%)}
+/* plant */
+#plant{left:78%;bottom:30%;width:5%;height:12%;pointer-events:none}
+#plant .shape{background:radial-gradient(circle at 50% 30%,#4f8a4a 0 45%,transparent 46%),linear-gradient(transparent 55%,#8c4a2a 55%);border-radius:4px}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,440px);padding:22px;font-family:Georgia,serif}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 10px}
+dialog ul{padding-left:20px;margin:8px 0 16px;line-height:1.6}
+dialog a{color:var(--accent)}
+.case,.ghost{display:block;width:100%;text-align:left;margin:0 0 8px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:12px;font-weight:400;line-height:1.4}
+.ghost{width:auto;border-radius:99px;padding:8px 14px}
+.case:hover,.ghost:hover{border-color:var(--accent)}
+dialog h3{margin:14px 0 4px;font-size:15px}
+dialog p{margin:0 0 8px;line-height:1.5}
+dialog ol{padding-left:20px;margin:8px 0 16px;line-height:1.6}
+.flow{font:13px system-ui,sans-serif;background:rgba(127,127,127,.14);border-radius:10px;padding:10px 12px;line-height:1.9}
+dialog button{font:600 14px system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:9px 18px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Folashade Adebayo</h1>
+<p class="hint">Product design · Writing · Lagos, Nigeria. Tap anything on the desk.</p>
+
+<div class="stage" id="stage">
+  <div class="desk"></div>
+  <button class="hs" id="about" aria-label="About"><span class="tag">About</span><span class="shape">Hi, I’m Fola.</span></button>
+  <button class="hs" id="writing" aria-label="Writing"><span class="tag">Writing</span><span class="shape"></span></button>
+  <button class="hs" id="work" aria-label="Selected work"><span class="tag">Selected work</span><span class="shape"></span></button>
+  <button class="hs" id="contact" aria-label="Contact"><span class="tag">Contact</span><span class="shape"></span></button>
+  <button class="hs" id="lamp" aria-label="Toggle light"><span class="tag">Toggle light</span><span class="shape"></span></button>
+  <div class="hs" id="plant" aria-hidden="true"><span class="shape"></span></div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt"></h2>
+  <div id="db"></div>
+  <button id="close" type="button">Close</button>
+</dialog>
+
+<script>
+// ✏️ Edit this object: it’s the only content you need to change.
+var CONTENT = {
+  about:   {title:"About", body:"<p>I’m a Lagos-based product design enthusiast with 5+ years of experience across banking, logistics and healthcare. Today I’m a Senior Client Advisor at AB Microfinance Bank, and my client-facing work shapes how I think about real people using real products.</p><p>I’m certified in product design and still exploring my niche. I’m also writing a novel, which is still in progress. I volunteered as a content writer on the Black Market film, which won a Guinness World Record in September.</p>"},
+  writing: {title:"Writing", body:"<ul><li><b>Lade (working title)</b>: a novel I’m currently writing. Not yet released.</li><li>Reflections on my Substack, <a href='https://folathinks.substack.com' target='_blank' rel='noopener'>FolaThinks</a></li><li>Volunteer content writer, Black Market film (Guinness World Record winner, September 2026)</li></ul>"},
+  work:    {title:"Selected work", body:"<button class='case' data-case='propella'><b>PropellaNG</b> (featured · in progress)<br>Rentals-first app connecting landlords directly with renters and buyers</button><button class='case' data-case='quizzo'><b>Quizzo</b> (featured)<br>Flashcard quiz app, from onboarding to study mode</button><button class='case' data-case='quotable'><b>Quotable</b> (featured)<br>“A quote for every moment”, a quotes app</button><button class='case' data-case='ilubirin'><b>Ilubirin Apparel</b><br>Brand and content for my Adire, Kampala and aso oke label</button>"},
+  contact: {title:"Say hello", body:"<ul><li><a href='mailto:folashademariamadebayo@gmail.com'>folashademariamadebayo@gmail.com</a></li><li><a href='mailto:folashadeadebayo1995@yahoo.com'>folashadeadebayo1995@yahoo.com</a></li><li><a href='https://instagram.com/Folabukunmi_' target='_blank' rel='noopener'>Instagram @Folabukunmi_</a></li><li><a href='https://x.com/Folabukunmi0001' target='_blank' rel='noopener'>X @Folabukunmi0001</a></li><li><a href='https://folathinks.substack.com' target='_blank' rel='noopener'>Substack: FolaThinks</a></li></ul>"}
+};
+var dlg = document.getElementById('dlg');
+['about','writing','work','contact'].forEach(function(id){
+  document.getElementById(id).addEventListener('click', function(){
+    document.getElementById('dt').textContent = CONTENT[id].title;
+    document.getElementById('db').innerHTML = CONTENT[id].body;
+    dlg.showModal();
+  });
+});
+document.getElementById('close').addEventListener('click', function(){ dlg.close(); });
+
+// ✏️ Case studies: add your real links, metrics and screenshots here.
+var CASES = {
+  propella: {title:"PropellaNG", body:"<h3>Status</h3><p>In progress: I’m still working on this project.</p><h3>Overview</h3><p>A real estate app concept that cuts out the middleman by connecting landlords directly with renters and buyers.</p><h3>Approach</h3><p>I recommended a rentals-first MVP: renting is the most frequent need, so it is the fastest way to test whether people will trust a direct landlord-to-tenant flow.</p><h3>What I designed</h3><ul><li>Onboarding</li><li>Sign-up with OTP verification</li><li>Login and password reset</li><li>Home dashboard</li><li>Property listing and detail screens</li></ul>"},
+  quizzo: {title:"Quizzo", body:"<h3>Overview</h3><p>A flashcard quiz app for studying: a question on the front, the answer on the back.</p><h3>Core features</h3><ul><li>Flip cards to reveal answers</li><li>Add, edit and delete flashcards</li><li>Next and back navigation</li></ul><h3>Reference points</h3><p>I looked at Anki and Quizlet to see how established flashcard apps handle decks and study flow.</p><h3>What I designed</h3><ul><li>Splash and onboarding</li><li>Sign-up, login and password reset</li><li>Deck building: create decks, then add, edit or delete cards</li><li>Study mode: tap to flip a card, with next and back controls</li></ul><h3>Interaction details</h3><p>Form fields show a typing cursor when tapped, and password fields have an eye icon to show or hide what you type. Everything is linked into one clickable Figma prototype.</p><h3>User journey</h3><p>Goal: turn my notes into flashcards and revise them quickly.</p><ol><li><b>Start:</b> I open Quizzo and a short onboarding shows me what it does.</li><li><b>Join:</b> I create an account, or log in. If I forget my password, I can reset it.</li><li><b>Build:</b> I create a deck and add cards with a question on the front and the answer on the back. I can edit or delete any card.</li><li><b>Study:</b> I open a deck, read the question, tap to flip the card, then move with next and back.</li><li><b>Return:</b> I come back, log in, and carry on with my decks.</li></ol><h3>User flow</h3><p class='flow'>Splash → Onboarding → Sign up or Log in (→ Forgot password → Reset) → Decks → Create deck → Add, edit or delete cards → Study mode → Flip card → Next or back → Finish</p><p><a class='ghost' style='display:inline-block;text-decoration:none' href='https://www.figma.com/file/tFOJMEoCgqpQmKXyttN7T6?type=design' target='_blank' rel='noopener'>View in Figma →</a></p>"},
+  quotable: {title:"Quotable", body:"<h3>Overview</h3><p>“A quote for every moment”: an app that gives you the right words for how you feel.</p><h3>What I designed</h3><ul><li>Welcome, login, create account and new password</li><li>Dashboard with a quote of the day</li><li>Quote generator with categories such as Wisdom, Courage and Humor</li><li>Saved quotes, share quote, categories, settings and profile</li></ul><h3>Key moments</h3><p>The dashboard opens with a quote of the day. The generator lets you pick a category and get a fitting quote, and any quote can be saved or shared.</p><h3>User journey</h3><p>Goal: find the right words for the moment, and keep the ones I love.</p><ol><li><b>Welcome:</b> I open Quotable and see “A quote for every moment”.</li><li><b>Join:</b> I create an account, or log in. If I forget my password, I set a new one.</li><li><b>Daily:</b> My dashboard greets me with a quote of the day.</li><li><b>Find:</b> I open the generator, pick a category such as Wisdom, Courage or Humor, and get a quote.</li><li><b>Keep and share:</b> I save quotes I like to my collection and share them with others.</li><li><b>Make it mine:</b> I browse categories and adjust my settings and profile.</li></ol><h3>User flow</h3><p class='flow'>Welcome → Create account or Log in (→ New password) → Dashboard → Quote of the day, or Generator → Pick category → Quote → Save (→ Saved quotes) or Share → Categories, Settings, Profile</p><p><a class='ghost' style='display:inline-block;text-decoration:none' href='https://www.figma.com/file/fSmztZysuWjgviV3rCjydh?type=design' target='_blank' rel='noopener'>View in Figma →</a></p>"},
+  ilubirin: {title:"Ilubirin Apparel", body:"<h3>Overview</h3><p>My registered fabric and fashion brand, “Rooted in Culture”. It sells Adire, Kampala and aso oke, plus ready-to-wear outfits that mix Adire with denim, aso oke and more.</p><h3>What I worked on</h3><ul><li>Logo and visual identity in cream, black and gold</li><li>Brand re-introduction through Instagram carousels</li><li>Canva templates for Adire and aso oke stories</li></ul>"}
+};
+document.getElementById('db').addEventListener('click', function(e){
+  var c = e.target.closest('[data-case]'), b = e.target.closest('[data-back]');
+  if(c){
+    var k = CASES[c.getAttribute('data-case')];
+    document.getElementById('dt').textContent = k.title;
+    document.getElementById('db').innerHTML = k.body + "<p><button class='ghost' data-back>← Back to work</button></p>";
+  } else if(b){
+    document.getElementById('dt').textContent = CONTENT.work.title;
+    document.getElementById('db').innerHTML = CONTENT.work.body;
+  }
+});
+dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
+document.getElementById('lamp').addEventListener('click', function(){
+  var r = document.documentElement;
+  r.setAttribute('data-theme', r.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+});
+</script>
+</body>
+</html>
